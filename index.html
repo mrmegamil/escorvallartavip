@@ -123,6 +123,7 @@
             <button type="submit" class="btn-velvet-gold px-6 py-3 rounded-xl text-xs font-semibold uppercase cursor-pointer">Enviar a Telegram</button>
           </div>
         </form>
+        <div id="fantasyPresets" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
         <div id="fantasyQueue" class="space-y-2"></div>
       </section>
     </div>
@@ -184,6 +185,18 @@
             { title: 'Acompañamiento Fin de Semana', meta: 'Estancia y agenda privada', price: 18000 },
             { title: 'Anfitriona Evento Social 5h', meta: 'Gala, cena o reunión privada', price: 7500 },
             { title: 'Pack Bienestar Total', meta: 'Masaje 90m + Set de fotos', price: 4200 },{ title: 'Tántrico 60m', price: 1800 }, { title: '4 Manos Dúo 90m', price: 4500 }],
+          fantasias: [
+            { title: 'Suite & Antifaz 60m', meta: 'Tensión, misterio y ritmo lento', price: 3800 },
+            { title: 'Jefe & Asistente 90m', meta: 'Rol ejecutivo con vestuario formal', price: 4300 },
+            { title: 'Confesionario Sin Filtro 60m', meta: 'Dinámica verbal y cercanía', price: 3200 },
+            { title: 'Doble Tentación Dúo 2h', meta: 'Ambos perfiles coordinados', price: 8900 },
+            { title: 'Dominatrix & Reglas 90m', meta: 'Control consensuado y límites previos', price: 4800 },
+            { title: 'Room Service Sorpresa 60m', meta: 'Llegada directa a tu habitación', price: 3900 },
+            { title: 'Velas, Venda y Aceites 90m', meta: 'Enfoque sensorial completo', price: 4100 },
+            { title: 'Terraza + Privado 3h', meta: 'Tragos, vista y cierre íntimo', price: 6400 },
+            { title: 'Guion Nocturno 90m', meta: 'Grabación solo con acuerdo previo', price: 6800 },
+            { title: 'Despertar VIP Hotel', meta: 'Mañana sin prisas ni reloj', price: 9500 },
+          ],
           escort: [
             { title: 'GFE Sin Prisas 2h', meta: 'Trato cercano, besos y química real', price: 4500 },
             { title: 'PSE Intensa 1h', meta: 'Ritmo directo y sin reservas acordadas', price: 3800 },
@@ -211,6 +224,18 @@
             { title: 'Acompañamiento Fin de Semana', meta: 'Estancia y agenda privada', price: 18000 },
             { title: 'Anfitriona Evento Social 5h', meta: 'Gala, cena o reunión privada', price: 7500 },
             { title: 'Pack Bienestar Total', meta: 'Masaje 90m + Set de fotos', price: 4200 },{ title: 'Relajante 60m', price: 1600 }, { title: 'Piedras Calientes 90m', price: 2400 }],
+          fantasias: [
+            { title: 'Suite & Antifaz 60m', meta: 'Tensión, misterio y ritmo lento', price: 3800 },
+            { title: 'Jefe & Asistente 90m', meta: 'Rol ejecutivo con vestuario formal', price: 4300 },
+            { title: 'Confesionario Sin Filtro 60m', meta: 'Dinámica verbal y cercanía', price: 3200 },
+            { title: 'Doble Tentación Dúo 2h', meta: 'Ambos perfiles coordinados', price: 8900 },
+            { title: 'Dominatrix & Reglas 90m', meta: 'Control consensuado y límites previos', price: 4800 },
+            { title: 'Room Service Sorpresa 60m', meta: 'Llegada directa a tu habitación', price: 3900 },
+            { title: 'Velas, Venda y Aceites 90m', meta: 'Enfoque sensorial completo', price: 4100 },
+            { title: 'Terraza + Privado 3h', meta: 'Tragos, vista y cierre íntimo', price: 6400 },
+            { title: 'Guion Nocturno 90m', meta: 'Grabación solo con acuerdo previo', price: 6800 },
+            { title: 'Despertar VIP Hotel', meta: 'Mañana sin prisas ni reloj', price: 9500 },
+          ],
           escort: [
             { title: 'GFE Sin Prisas 2h', meta: 'Trato cercano, besos y química real', price: 4500 },
             { title: 'PSE Intensa 1h', meta: 'Ritmo directo y sin reservas acordadas', price: 3800 },
@@ -273,6 +298,14 @@
       document.getElementById('panel-contenido').innerHTML = activeProfile.content.map(x => itemCard(x, 'Contenido')).join('');
       document.getElementById('panel-masajes').innerHTML = activeProfile.massages.map(x => itemCard(x, 'Masaje')).join('');
       document.getElementById('panel-escort').innerHTML = (activeProfile.escort || []).map(x => itemCard(x, 'Escort')).join('');
+      
+      const fp = document.getElementById('fantasyPresets');
+      if (fp) {
+        fp.innerHTML = (activeProfile.fantasias || []).map(f =>
+          `<div class="bg-velvet/85 border border-desire/30 rounded-2xl p-4 flex items-center justify-between gap-3"><div><p class="font-serif text-xl text-white">${f.title}</p><p class="text-xs text-neutral-400">${f.meta} · <span class="text-goldDust">${fmt(f.price)}</span></p></div><button type="button" onclick='sendPresetFantasy(${JSON.stringify(f.title)}, ${f.price})' class="btn-velvet-gold px-3.5 py-2 rounded-full text-[11px] font-semibold uppercase shrink-0 cursor-pointer">Pedir</button></div>`
+        ).join('');
+      }
+
       renderFantasies();
       switchPanel('contenido');
       toggleModal('profileDrawer', true);
@@ -322,6 +355,15 @@
     function setFantasyStatus(id, status) {
       const f = fantasies.find(x => x.id === id);
       if (f) { f.status = status; renderFantasies(); }
+    }
+
+    
+    function sendPresetFantasy(title, price) {
+      if (!activeProfile) return;
+      const budget = `$${Number(price).toLocaleString('es-MX')} ${CONFIG.currency}`;
+      fantasies.unshift({ id: Date.now(), profile: activeProfile.name, text: title, budget, status: 'Pendiente' });
+      renderFantasies();
+      window.open(`https://t.me/${CONFIG.telegramUser}?text=${encodeURIComponent(`[Fantasía · ${activeProfile.name}] ${title} (${budget})`)}`, '_blank', 'noopener');
     }
 
     function renderFantasies() {
