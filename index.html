@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Private Atelier | Encuentros & Contenido</title>
+  <title>Private Atelier | Membresías, Perfiles, Masajes & Fantasías</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,12 @@
         },
       },
     };
-  </script>
+  
+window.enterSite = function enterSite() {
+  const gate = document.getElementById('ageGate');
+  if (gate) gate.classList.add('hidden');
+};
+</script>
   <style>
     body {
       background:
@@ -54,7 +59,6 @@
     .btn-velvet-gold:hover {
       transform: translateY(-1px);
       filter: brightness(1.12);
-      box-shadow: 0 16px 38px -6px rgba(240, 200, 150, 0.38);
     }
     .glass-card {
       background: linear-gradient(175deg, rgba(46, 9, 23, 0.72) 0%, rgba(9, 3, 6, 0.96) 100%);
@@ -62,11 +66,6 @@
     }
     .glass-card:hover {
       border-color: rgba(240, 200, 150, 0.75);
-      box-shadow: 0 22px 55px -16px rgba(200, 29, 78, 0.55);
-    }
-    .vault-blur {
-      filter: blur(13px) saturate(1.3) brightness(0.58);
-      transform: scale(1.1);
     }
     .watermark-grid {
       background-image: repeating-linear-gradient(
@@ -81,420 +80,266 @@
 </head>
 <body class="font-sans antialiased selection:bg-desire selection:text-white">
 
+  <!-- Gate +18 -->
   <div id="ageGate" class="fixed inset-0 z-[70] bg-velvet/95 backdrop-blur-xl flex items-center justify-center p-5">
     <div class="glass-card max-w-md w-full rounded-[2rem] p-8 sm:p-10 text-center">
       <p class="text-[11px] uppercase tracking-[0.35em] text-goldDust mb-3">Acceso restringido</p>
       <h2 class="font-serif text-4xl rose-gold-text mb-4">Solo mayores de 18</h2>
       <p class="text-sm text-neutral-300/85 leading-relaxed mb-7 font-light">
-        Contenido editorial, galería privada y coordinación de encuentros para adultos. Al entrar confirmas tu mayoría de edad.
+        Catálogo privado de membresías, contenido, masajes, encuentros y propuestas de fantasías sujetas a aprobación en Puerto Vallarta.
       </p>
       <div class="flex flex-col sm:flex-row gap-3">
         <button type="button" onclick="enterSite()" class="btn-velvet-gold flex-1 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer">
           Entrar al club
         </button>
-        <a href="https://www.google.com" class="flex-1 py-3.5 rounded-full border border-goldDust/30 text-xs uppercase tracking-[0.22em] text-neutral-300 hover:bg-white/5 transition flex items-center justify-center">
+        <a href="https://www.google.com" class="flex-1 py-3.5 rounded-full border border-goldDust/30 text-xs uppercase tracking-[0.22em] text-neutral-300 flex items-center justify-center">
           Salir
         </a>
       </div>
     </div>
   </div>
 
+  <!-- Header -->
   <header class="fixed top-0 inset-x-0 z-40 bg-velvet/85 backdrop-blur-xl border-b border-desire/25">
     <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-3">
-      <a href="#inicio" class="font-serif italic text-2xl sm:text-3xl font-semibold tracking-wide rose-gold-text">
+      <a href="#perfiles" class="font-serif italic text-2xl sm:text-3xl font-semibold tracking-wide rose-gold-text">
         Private Atelier
       </a>
-      <nav class="hidden md:flex items-center gap-8 text-[11px] uppercase tracking-[0.24em] text-silk/80">
-        <a href="#talentos" class="hover:text-goldDust transition">Perfiles</a>
-        <a href="#boveda" class="hover:text-goldDust transition">Bóveda VIP</a>
-        <a href="#encuentros" class="hover:text-goldDust transition">Encuentros</a>
+      <nav class="hidden md:flex items-center gap-7 text-[11px] uppercase tracking-[0.22em] text-silk/80">
+        <a href="#membresias" class="hover:text-goldDust transition">Membresías</a>
+        <a href="#perfiles" class="hover:text-goldDust transition">Perfiles</a>
       </nav>
       <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openMembershipModal()" class="btn-velvet-gold px-4 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] cursor-pointer">
+          Membresía
+        </button>
         <button type="button" onclick="openBag()" class="px-4 py-2.5 rounded-full border border-goldDust/45 text-goldDust text-[11px] uppercase tracking-[0.2em] hover:bg-crimson/40 transition cursor-pointer">
           Selección (<span id="bagCount">0</span>)
         </button>
-        <a href="#encuentros" class="btn-velvet-gold px-4 py-2.5 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em]">
-          Reservar
-        </a>
       </div>
     </div>
   </header>
 
-  <section id="inicio" class="pt-36 pb-20 sm:pt-44 sm:pb-28 px-5 text-center relative">
-    <div class="max-w-4xl mx-auto">
-      <p class="text-[11px] uppercase tracking-[0.38em] text-goldDust mb-5">
-        Puerto Vallarta · Encuentros Privados & Bóveda Digital
+  <!-- Dos Perfiles -->
+  <main id="perfiles" class="pt-32 pb-16 px-5 max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="text-[11px] uppercase tracking-[0.38em] text-goldDust mb-3">Puerto Vallarta · Atención Directa</p>
+      <h1 class="font-serif text-5xl sm:text-6xl font-semibold">Elige un <span class="italic rose-gold-text">Perfil Privado</span></h1>
+      <p class="text-sm text-silk/75 mt-3 max-w-xl mx-auto font-light">
+        Haz clic en cualquiera de los dos perfiles para desplegar su venta de contenido, carta completa de masajes, encuentros/servicios y el buzón de fantasías.
       </p>
-      <h1 class="font-serif text-5xl sm:text-7xl font-semibold leading-[1.03] mb-6">
-        Deseo en <span class="italic rose-gold-text">alta definición</span>, sin filtros ni esperas
-      </h1>
-      <p class="text-sm sm:text-base text-silk/75 max-w-2xl mx-auto leading-relaxed font-light mb-10">
-        Reserva encuentros individuales o en dúo, explora reels y desbloquea packs de fotos y videos exclusivos. Atención directa en una sola línea.
+    </div>
+
+    <div id="profilesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+  </main>
+
+  <!-- Membresías MXN -->
+  <section id="membresias" class="py-20 px-5 max-w-5xl mx-auto border-t border-desire/25">
+    <div class="text-center mb-12">
+      <p class="text-[11px] uppercase tracking-[0.38em] text-goldDust mb-3">Registro & Crecimiento del Club</p>
+      <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Membresías en <span class="italic rose-gold-text">Pesos MXN</span></h2>
+      <p class="text-sm text-silk/75 mt-3 max-w-2xl mx-auto font-light">
+        Elige el pase que mejor se adapte a tu visita o suscripción. Al registrarte se genera tu ficha de activación para validar por Telegram.
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="#boveda" class="btn-velvet-gold w-full sm:w-auto px-9 py-4 rounded-full text-xs font-semibold uppercase tracking-[0.24em]">
-          Explorar bóveda
-        </a>
-        <a href="tel:3223273786" class="w-full sm:w-auto px-9 py-4 rounded-full border border-goldDust/45 text-goldDust text-xs uppercase tracking-[0.24em] hover:bg-crimson/35 transition">
-          322 327 3786
-        </a>
+    </div>
+
+    <div id="membershipGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+    <div id="activeMemberBanner" class="hidden mt-8 glass-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.25em] text-goldDust">Registro guardado en este navegador</p>
+        <p id="memberSummary" class="text-sm text-white mt-1"></p>
       </div>
+      <button type="button" onclick="openMembershipModal()" class="px-4 py-2 rounded-full border border-goldDust/45 text-xs uppercase tracking-widest cursor-pointer">
+        Cambiar pase
+      </button>
     </div>
   </section>
 
-  <section id="talentos" class="py-20 border-t border-desire/20">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+  <!-- Panel Desplegable por Perfil -->
+  <div id="profileDrawer" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="if(event.target===this)closeDrawer()">
+    <div class="glass-card relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-[2rem] p-6 sm:p-9">
+      <div class="flex items-start justify-between gap-4 border-b border-desire/30 pb-5 mb-6">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.32em] text-goldDust mb-2">Renta & Reels</p>
-          <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Perfiles Privados</h2>
+          <p id="drawerRole" class="text-[11px] uppercase tracking-[0.28em] text-goldDust"></p>
+          <h2 id="drawerTitle" class="font-serif text-4xl rose-gold-text"></h2>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button data-tab="all" onclick="setTab('all')" class="tab-btn btn-velvet-gold px-4 py-2 rounded-full text-[11px] uppercase tracking-widest cursor-pointer">Todos</button>
-          <button data-tab="a" onclick="setTab('a')" class="tab-btn px-4 py-2 rounded-full border border-goldDust/35 text-[11px] uppercase tracking-widest cursor-pointer">Perfil 1</button>
-          <button data-tab="b" onclick="setTab('b')" class="tab-btn px-4 py-2 rounded-full border border-goldDust/35 text-[11px] uppercase tracking-widest cursor-pointer">Perfil 2</button>
-          <button data-tab="duo" onclick="setTab('duo')" class="tab-btn px-4 py-2 rounded-full border border-goldDust/35 text-[11px] uppercase tracking-widest cursor-pointer">Dúo</button>
-        </div>
+        <button type="button" onclick="closeDrawer()" class="w-10 h-10 rounded-full border border-goldDust/40 text-goldDust cursor-pointer">✕</button>
       </div>
 
-      <div id="profilesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
-    </div>
-  </section>
-
-  <section id="boveda" class="py-20 bg-plum/50 border-y border-desire/20">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="text-[11px] uppercase tracking-[0.32em] text-goldDust mb-2">Suscripción / Packs</p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Bóveda de Fotos & Videos</h2>
-        <p class="text-sm text-silk/70 mt-3 font-light">
-          Sets sin censura en alta resolución y clips privados. Añade a tu selección para pago directo por WhatsApp o enlace de cobro.
-        </p>
+      <div class="flex flex-wrap gap-2 mb-7">
+        <button type="button" data-panel="contenido" onclick="switchPanel('contenido')" class="panel-tab btn-velvet-gold px-4 py-2.5 rounded-full text-xs uppercase tracking-widest cursor-pointer">Contenido VIP</button>
+        <button type="button" data-panel="masajes" onclick="switchPanel('masajes')" class="panel-tab px-4 py-2.5 rounded-full border border-goldDust/35 text-xs uppercase tracking-widest cursor-pointer">Masajes</button>
+        <button type="button" data-panel="servicios" onclick="switchPanel('servicios')" class="panel-tab px-4 py-2.5 rounded-full border border-goldDust/35 text-xs uppercase tracking-widest cursor-pointer">Encuentros & Extras</button>
+        <button type="button" data-panel="fantasias" onclick="switchPanel('fantasias')" class="panel-tab px-4 py-2.5 rounded-full border border-goldDust/35 text-xs uppercase tracking-widest cursor-pointer">Fantasías</button>
       </div>
 
-      <div id="vaultGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
-    </div>
-  </section>
+      <section id="panel-contenido" class="drawer-panel">
+        <div id="contentList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
 
-  <section id="encuentros" class="py-24 px-5">
-    <div class="max-w-3xl mx-auto glass-card rounded-[2rem] p-8 sm:p-12">
-      <div class="text-center mb-9">
-        <p class="text-[11px] uppercase tracking-[0.32em] text-goldDust mb-2">Concierge directo</p>
-        <h2 class="font-serif text-4xl sm:text-5xl font-semibold">Agendar Encuentro</h2>
-        <p class="text-sm text-silk/70 mt-2">Confirmación discreta al <span class="text-goldDust">322 327 3786</span>.</p>
-      </div>
+      <section id="panel-masajes" class="drawer-panel hidden">
+        <div id="massageList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
 
-      <form id="bookingForm" class="space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="bookingProfile" class="block text-[11px] uppercase tracking-[0.2em] text-goldDust mb-2">Compañía</label>
-            <select id="bookingProfile" class="w-full rounded-2xl bg-velvet/90 border border-desire/40 px-4 py-3.5 text-sm text-white"></select>
+      <section id="panel-servicios" class="drawer-panel hidden">
+        <div id="serviceList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <section id="panel-fantasias" class="drawer-panel hidden space-y-6">
+        <form id="fantasyForm" class="space-y-4 bg-velvet/75 border border-desire/30 rounded-2xl p-5">
+          <p class="text-xs text-silk/80">
+            Escribe tu fantasía, idea de rol, fetiche o dinámica personalizada. La revisamos y te confirmamos por Telegram si <strong class="text-goldDust">SE PUEDE</strong> o <strong class="text-desire">NO SE PUEDE</strong>.
+          </p>
+          <textarea id="fantasyText" rows="3" required placeholder="Describe tu fantasía con detalle (lugar, duración, vestuario, límites)..." class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white"></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="fantasyBudget" type="text" placeholder="Presupuesto estimado (MXN)" class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white" />
+            <button type="submit" class="btn-velvet-gold py-3 rounded-xl text-xs font-semibold uppercase tracking-widest cursor-pointer">
+              Enviar a aprobación por Telegram
+            </button>
           </div>
-          <div>
-            <label for="bookingTime" class="block text-[11px] uppercase tracking-[0.2em] text-goldDust mb-2">Duración</label>
-            <select id="bookingTime" class="w-full rounded-2xl bg-velvet/90 border border-desire/40 px-4 py-3.5 text-sm text-white">
-              <option value="1 hora">1 hora</option>
-              <option value="2 horas">2 horas</option>
-              <option value="Velada completa">Velada completa</option>
-              <option value="Overnight">Overnight</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input id="bookingWhen" type="text" placeholder="Fecha y hora (Ej. Hoy 10:30 PM)" class="w-full rounded-2xl bg-velvet/90 border border-desire/40 px-4 py-3.5 text-sm text-white placeholder-neutral-500" />
-          <input id="bookingPlace" type="text" placeholder="Hotel / Zona / Residencia" class="w-full rounded-2xl bg-velvet/90 border border-desire/40 px-4 py-3.5 text-sm text-white placeholder-neutral-500" />
-        </div>
-        <textarea id="bookingNotes" rows="3" placeholder="Preferencias, dinámica o si deseas combinar con un pack de la bóveda..." class="w-full rounded-2xl bg-velvet/90 border border-desire/40 px-4 py-3.5 text-sm text-white placeholder-neutral-500"></textarea>
-        <button type="submit" class="btn-velvet-gold w-full py-4 rounded-full text-xs font-semibold uppercase tracking-[0.25em] cursor-pointer">
-          Enviar solicitud por WhatsApp
-        </button>
-      </form>
-    </div>
-  </section>
+        </form>
 
-  <a
-    href="https://wa.me/523223273786?text=Hola%2C%20quiero%20informaci%C3%B3n%20privada."
-    target="_blank"
-    rel="noopener"
-    class="fixed bottom-6 right-6 z-40 btn-velvet-gold px-5 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em]"
-  >
-    WhatsApp
-  </a>
-
-  <div id="reelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="if(event.target===this)closeReel()">
-    <div class="glass-card relative w-full max-w-3xl rounded-[2rem] overflow-hidden">
-      <button type="button" onclick="closeReel()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-velvet/85 border border-goldDust/40 text-goldDust cursor-pointer">✕</button>
-      <div id="reelStage" class="relative bg-black flex items-center justify-center min-h-[320px] max-h-[68vh] p-4"></div>
-      <div class="p-6 border-t border-desire/25 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <h3 id="reelTitle" class="font-serif text-3xl rose-gold-text"></h3>
-          <p id="reelCaption" class="text-xs text-neutral-400"></p>
+          <h3 class="font-serif text-2xl text-goldDust mb-3">Control local de propuestas</h3>
+          <div id="fantasyQueue" class="space-y-3"></div>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="stepReel(-1)" class="px-4 py-2 rounded-full border border-goldDust/40 text-xs cursor-pointer">‹</button>
-          <button type="button" onclick="stepReel(1)" class="px-4 py-2 rounded-full border border-goldDust/40 text-xs cursor-pointer">›</button>
-          <button id="reelReserveBtn" type="button" class="btn-velvet-gold px-5 py-2 rounded-full text-xs font-semibold uppercase cursor-pointer">Agendar</button>
-        </div>
-      </div>
+      </section>
     </div>
   </div>
 
-  <div id="bagModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="if(event.target===this)closeBag()">
-    <div class="glass-card relative w-full max-w-lg rounded-[2rem] p-7">
+  <!-- Modal Registro de Membresía -->
+  <div id="membershipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="if(event.target===this)closeMembershipModal()">
+    <div class="glass-card w-full max-w-lg rounded-[2rem] p-7">
       <div class="flex items-center justify-between mb-5">
-        <h3 class="font-serif text-3xl rose-gold-text">Tu Selección VIP</h3>
+        <h3 class="font-serif text-3xl rose-gold-text">Registro de Membresía</h3>
+        <button type="button" onclick="closeMembershipModal()" class="w-9 h-9 rounded-full border border-goldDust/40 cursor-pointer">✕</button>
+      </div>
+      <form id="membershipForm" class="space-y-4">
+        <div>
+          <label for="memberPlan" class="block text-[11px] uppercase tracking-widest text-goldDust mb-1">Paquete (MXN)</label>
+          <select id="memberPlan" class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="memberAlias" type="text" required placeholder="Alias o nombre" class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white" />
+          <input id="memberContact" type="text" required placeholder="@telegram o correo" class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="memberProfile" class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white">
+            <option value="Perfil 1">Perfil 1</option>
+            <option value="Perfil 2">Perfil 2</option>
+            <option value="Ambos perfiles">Ambos perfiles</option>
+          </select>
+          <select id="memberPay" class="w-full rounded-xl bg-velvet border border-desire/40 px-4 py-3 text-sm text-white">
+            <option value="Transferencia SPEI">Transferencia SPEI</option>
+            <option value="Efectivo (confirmar)">Efectivo (confirmar)</option>
+            <option value="Enlace / Cripto">Enlace / Cripto</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-velvet-gold w-full py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
+          Registrar y activar por Telegram
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Selección -->
+  <div id="bagModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md" onclick="if(event.target===this)closeBag()">
+    <div class="glass-card w-full max-w-lg rounded-[2rem] p-7">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-3xl rose-gold-text">Tu Selección</h3>
         <button type="button" onclick="closeBag()" class="w-9 h-9 rounded-full border border-goldDust/40 cursor-pointer">✕</button>
       </div>
       <div id="bagItems" class="space-y-3 max-h-72 overflow-y-auto mb-5 text-sm"></div>
       <div class="flex items-center justify-between border-t border-desire/30 pt-4 mb-5">
-        <span class="text-xs uppercase tracking-widest text-neutral-400">Total</span>
+        <span class="text-xs uppercase tracking-widest text-neutral-400">Total estimado</span>
         <span id="bagTotal" class="font-serif text-3xl text-goldDust">$0 MXN</span>
       </div>
-      <button type="button" onclick="sendBagWA()" class="btn-velvet-gold w-full py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer">
-        Solicitar acceso por WhatsApp
+      <button type="button" onclick="sendBagTelegram()" class="btn-velvet-gold w-full py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.22em] cursor-pointer">
+        Solicitar todo por Telegram
       </button>
     </div>
   </div>
 
+  <!-- Botón flotante Telegram -->
+  <a
+    id="floatTg"
+    href="https://t.me/tu_usuario_telegram"
+    target="_blank"
+    rel="noopener"
+    class="fixed bottom-6 right-6 z-40 btn-velvet-gold px-5 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em]"
+  >
+    Telegram
+  </a>
+
   <script>
     const CONFIG = {
-      phoneWA: '523223273786',
+      telegramUser: 'tu_usuario_telegram', // cámbialo por tu @usuario sin @
       currency: 'MXN',
+      memberships: [
+        {
+          id: 'dia',
+          name: 'Pase Diario',
+          period: '24 horas',
+          price: 350,
+          badge: '',
+          perks: ['Acceso rápido a catálogo', 'Prioridad en respuesta por Telegram', 'Consulta de disponibilidad'],
+        },
+        {
+          id: 'semanal',
+          name: 'Pase Semanal',
+          period: '7 días',
+          price: 950,
+          badge: 'Popular',
+          perks: ['7 días de acceso VIP', '1 adelanto de fotos/clips', 'Tarifa preferencial en masajes'],
+        },
+        {
+          id: 'mensual',
+          name: 'Pase Mensual',
+          period: '30 días',
+          price: 2400,
+          badge: 'Mejor valor',
+          perks: ['30 días de membresía activa', 'Canal privado con estrenos', 'Revisión prioritaria de fantasías'],
+        },
+      ],
       profiles: [
         {
-          id: 'a',
-          name: '',
-          labelFallback: 'Perfil 1',
-          role: 'Encuentros & Reels',
+          id: 'perfil-1',
+          name: 'Perfil 1',
+          role: 'Contenido · Masajes · Encuentros · Fantasías',
           cover: 'fotos/perfil1.jpg',
-          media: [
-            { type: 'image', src: 'fotos/perfil1.jpg', label: 'Editorial 01' },
-            { type: 'video', src: 'videos/perfil1.mp4', poster: 'fotos/perfil1.jpg', label: 'Clip privado HD' },
+          content: [
+            { title: 'Set Fotos HQ', meta: '40 fotos sin censura · Entrega privada', price: 700 },
+            { title: 'Video Exclusivo 4K', meta: '10 min · Audio original', price: 1400 },
+            { title: 'Pack Completo Bóveda', meta: '80 fotos + 3 videos HD', price: 2400 },
+            { title: 'Audio Personalizado', meta: 'Nota de voz con tu nombre', price: 500 },
+            { title: 'Videollamada 15 min', meta: 'Privada por Telegram', price: 1200 },
+            { title: 'Acceso Mensual VIP', meta: 'Canal privado con estrenos', price: 1800 },
+          ],
+          massages: [
+            { title: 'Relajante Clásico 60m', meta: 'Aceites tibios · cuerpo completo', price: 1500 },
+            { title: 'Descontracturante 60m', meta: 'Espalda, cuello y piernas', price: 1700 },
+            { title: 'Aromaterapia 90m', meta: 'Esencias y música envolvente', price: 2200 },
+            { title: 'Tántrico Sensorial 90m', meta: 'Respiración y tacto consciente', price: 2600 },
+            { title: 'Body to Body 60m', meta: 'Ritmo lento y piel con piel', price: 2800 },
+            { title: 'Ritual 4 Manos (Dúo) 90m', meta: 'Ambos perfiles sincronizados', price: 4500 },
+          ],
+          services: [
+            { title: 'Compañía 1 Hora', meta: 'En hotel o residencia · PV', price: 2500 },
+            { title: 'Compañía 2 Horas', meta: 'Sin prisas · trato cercano', price: 4200 },
+            { title: 'Cena + Velada (4h)', meta: 'Salida social + privado', price: 6500 },
+            { title: 'Overnight (Noche)', meta: 'Hasta la mañana siguiente', price: 11000 },
+            { title: 'Experiencia Dúo (2h)', meta: 'Ambos perfiles juntos', price: 7800 },
+            { title: 'Acompañamiento Viaje / Evento', meta: 'Cotización según fecha y destino', price: 15000 },
           ],
         },
         {
-          id: 'b',
-          name: '',
-          labelFallback: 'Perfil 2',
-          role: 'Encuentros & Reels',
+          id: 'perfil-2',
+          name: 'Perfil 2',
+          role: 'Contenido · Masajes · Encuentros · Fantasías',
           cover: 'fotos/perfil2.jpg',
-          media: [
-            { type: 'image', src: 'fotos/perfil2.jpg', label: 'Editorial 01' },
-            { type: 'video', src: 'videos/perfil2.mp4', poster: 'fotos/perfil2.jpg', label: 'Clip privado HD' },
-          ],
-        },
-        {
-          id: 'duo',
-          name: '',
-          labelFallback: 'Dúo Privado',
-          role: 'Ambos en sincronía',
-          cover: 'fotos/duo.jpg',
-          media: [
-            { type: 'image', src: 'fotos/perfil1.jpg', label: 'Perfil 1' },
-            { type: 'image', src: 'fotos/perfil2.jpg', label: 'Perfil 2' },
-            { type: 'video', src: 'videos/duo.mp4', poster: 'fotos/duo.jpg', label: 'Teaser Dúo' },
-          ],
-        },
-      ],
-      vault: [
-        {
-          id: 'set-fotos',
-          title: 'Set Fotos Sin Censura',
-          meta: '40 fotos HQ · Entrega privada',
-          price: 700,
-          preview: 'fotos/perfil1.jpg',
-          badge: '',
-          payUrl: '',
-        },
-        {
-          id: 'clip-4k',
-          title: 'Video Exclusivo 4K',
-          meta: '10 min · Audio original',
-          price: 1400,
-          preview: 'fotos/perfil2.jpg',
-          badge: 'Más pedido',
-          payUrl: '',
-        },
-        {
-          id: 'all-access',
-          title: 'Bóveda Dúo All-Access',
-          meta: '80 fotos + 3 videos HD',
-          price: 2800,
-          preview: 'fotos/duo.jpg',
-          badge: '',
-          payUrl: '',
-        },
-      ],
-    };
-
-    const displayName = (p) => (p.name && p.name.trim()) ? p.name.trim() : p.labelFallback;
-
-    let tab = 'all';
-    let currentReel = null;
-    let reelIdx = 0;
-    const bag = [];
-
-    function enterSite() {
-      document.getElementById('ageGate').classList.add('hidden');
-    }
-
-    function hydrateSelect() {
-      const sel = document.getElementById('bookingProfile');
-      sel.innerHTML = CONFIG.profiles.map(p => `<option value="${displayName(p)}">${displayName(p)}</option>`).join('');
-    }
-
-    function setTab(next) {
-      tab = next;
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.className = b.dataset.tab === tab
-          ? 'tab-btn btn-velvet-gold px-4 py-2 rounded-full text-[11px] uppercase tracking-widest cursor-pointer'
-          : 'tab-btn px-4 py-2 rounded-full border border-goldDust/35 text-[11px] uppercase tracking-widest cursor-pointer';
-      });
-      renderProfiles();
-    }
-
-    function renderProfiles() {
-      const list = tab === 'all' ? CONFIG.profiles : CONFIG.profiles.filter(p => p.id === tab);
-      document.getElementById('profilesGrid').innerHTML = list.map(p => {
-        const realIdx = CONFIG.profiles.indexOf(p);
-        const title = displayName(p);
-        return `
-          <article class="glass-card rounded-[2rem] overflow-hidden flex flex-col transition duration-300">
-            <div class="relative aspect-[4/5] bg-black overflow-hidden">
-              <img src="${p.cover}" alt="${title}" class="w-full h-full object-cover" onerror="this.style.opacity=0.2" />
-              <div class="watermark-grid absolute inset-0 pointer-events-none"></div>
-              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-velvet/80 border border-goldDust/35 text-[10px] uppercase tracking-[0.22em] text-goldDust">${p.role}</span>
-            </div>
-            <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <h3 class="font-serif text-3xl text-white">${title}</h3>
-                <p class="text-xs text-neutral-400 mt-1">${p.media.length} piezas · foto y video</p>
-              </div>
-              <button type="button" onclick="openReel(${realIdx})" class="btn-velvet-gold w-full py-3 rounded-full text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer">
-                Ver galería & reel
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderVault() {
-      document.getElementById('vaultGrid').innerHTML = CONFIG.vault.map(item => `
-        <article class="glass-card relative rounded-[2rem] overflow-hidden flex flex-col transition duration-300 ${item.badge ? 'ring-1 ring-desire/70' : ''}">
-          ${item.badge ? `<span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-desire text-white text-[10px] uppercase tracking-[0.22em] shadow-lg">${item.badge}</span>` : ''}
-          <div class="relative h-60 bg-black overflow-hidden">
-            <img src="${item.preview}" alt="${item.title}" class="w-full h-full object-cover vault-blur" onerror="this.style.opacity=0.2" />
-            <div class="watermark-grid absolute inset-0 pointer-events-none"></div>
-            <div class="absolute inset-0 bg-velvet/45 flex flex-col items-center justify-center p-4 text-center">
-              <span class="px-3 py-1 rounded-full bg-crimson/90 border border-goldDust/50 text-[10px] uppercase tracking-[0.25em] text-silk mb-2">Desbloqueable</span>
-              <span class="font-serif text-3xl rose-gold-text">$${item.price} ${CONFIG.currency}</span>
-            </div>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <h3 class="font-serif text-2xl text-white">${item.title}</h3>
-              <p class="text-xs text-neutral-400 mt-1">${item.meta}</p>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="addBag('${item.id}')" class="btn-velvet-gold flex-1 py-3 rounded-full text-xs font-semibold uppercase tracking-[0.18em] cursor-pointer">Agregar</button>
-              ${item.payUrl ? `<a href="${item.payUrl}" target="_blank" rel="noopener" class="px-4 py-3 rounded-full border border-goldDust/45 text-xs uppercase">Pagar</a>` : ''}
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openReel(idx) {
-      currentReel = CONFIG.profiles[idx];
-      reelIdx = 0;
-      const title = displayName(currentReel);
-      document.getElementById('reelTitle').textContent = title;
-      document.getElementById('reelReserveBtn').onclick = () => {
-        document.getElementById('bookingProfile').value = title;
-        closeReel();
-        document.getElementById('encuentros').scrollIntoView({ behavior: 'smooth' });
-      };
-      drawReel();
-      const m = document.getElementById('reelModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-
-    function drawReel() {
-      const item = currentReel.media[reelIdx];
-      document.getElementById('reelCaption').textContent = `${item.label} · ${reelIdx + 1}/${currentReel.media.length}`;
-      const stage = document.getElementById('reelStage');
-      if (item.type === 'video') {
-        stage.innerHTML = `<video src="${item.src}" poster="${item.poster || ''}" controls playsinline class="max-h-[60vh] rounded-2xl"></video>`;
-      } else {
-        stage.innerHTML = `<img src="${item.src}" alt="${item.label}" class="max-h-[60vh] object-contain rounded-2xl" />`;
-      }
-    }
-
-    function stepReel(d) {
-      if (!currentReel) return;
-      reelIdx = (reelIdx + d + currentReel.media.length) % currentReel.media.length;
-      drawReel();
-    }
-
-    function closeReel() {
-      const m = document.getElementById('reelModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-      document.getElementById('reelStage').innerHTML = '';
-    }
-
-    function addBag(id) {
-      const pack = CONFIG.vault.find(v => v.id === id);
-      if (!pack) return;
-      bag.push(pack);
-      document.getElementById('bagCount').textContent = bag.length;
-      openBag();
-    }
-
-    function openBag() {
-      const el = document.getElementById('bagItems');
-      el.innerHTML = bag.length
-        ? bag.map((x, i) => `<div class="flex items-center justify-between bg-velvet/85 border border-desire/30 rounded-xl px-4 py-3"><span>${x.title}</span><button type="button" onclick="rmBag(${i})" class="text-xs text-goldDust cursor-pointer">Quitar</button></div>`).join('')
-        : '<p class="text-neutral-400">Sin packs seleccionados todavía.</p>';
-      const total = bag.reduce((s, x) => s + x.price, 0);
-      document.getElementById('bagTotal').textContent = `$${total} ${CONFIG.currency}`;
-      const m = document.getElementById('bagModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-
-    function rmBag(i) {
-      bag.splice(i, 1);
-      document.getElementById('bagCount').textContent = bag.length;
-      openBag();
-    }
-
-    function closeBag() {
-      const m = document.getElementById('bagModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    function sendBagWA() {
-      const total = bag.reduce((s, x) => s + x.price, 0);
-      const lines = bag.length ? bag.map(x => `• ${x.title} ($${x.price} ${CONFIG.currency})`).join('\n') : '• Solicito menú completo de fotos y videos';
-      const msg = `Hola, quiero solicitar este contenido:\n\n${lines}\n\nTotal: $${total} ${CONFIG.currency}`;
-      window.open(`https://wa.me/${CONFIG.phoneWA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    }
-
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const msg = [
-        'Hola, solicito disponibilidad para encuentro:',
-        `• Compañía: ${document.getElementById('bookingProfile').value}`,
-        `• Duración: ${document.getElementById('bookingTime').value}`,
-        `• Fecha/Hora: ${document.getElementById('bookingWhen').value.trim() || 'Por definir'}`,
-        `• Zona/Hotel: ${document.getElementById('bookingPlace').value.trim() || 'Por confirmar'}`,
-        document.getElementById('bookingNotes').value.trim() ? `• Notas: ${document.getElementById('bookingNotes').value.trim()}` : '',
-      ].filter(Boolean).join('\n');
-      window.open(`https://wa.me/${CONFIG.phoneWA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    });
-
-    hydrateSelect();
-    renderProfiles();
-    renderVault();
-  </script>
-</body>
-</html>
+          content: [
+            { title: 'Set Editorial + Extras', meta: '50 fotos + teaser', price: 850 },
+            { title: 'Pack Clips HD', meta: '3 videos · audio original', price: 2100 },
+            { title: 'Video a Pedido', meta: 'Guion breve acordado antes', price: 2500 },
+            { title: 'Sexting + Fotos 30m', meta: 'Sesión en vivo por chat', price: 1100
